@@ -1,4 +1,4 @@
-import { BIRTHDAY_CONFIG as CFG } from './config.js';
+import { BIRTHDAY_CONFIG as CFG } from './config.js?v=2';
 import { getDoodleSvg } from './assets/doodles.js';
 
 const stageEl = document.getElementById('stage');
