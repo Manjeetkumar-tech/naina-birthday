@@ -40,8 +40,7 @@ export const BIRTHDAY_CONFIG = {
     title: 'Happy Birthday, Naina',
     subtitle: 'here is a little something made by hand',
     polaroidCaption: 'my favourite person ♥',
-    /** Replace with './photos/cover.jpg' once you add her photo */
-    polaroidImage: '../Naina/memory_1.jpeg',
+    polaroidImage: './photos/fav_person.jpeg',
     polaroidTheme: 'bunny',
     cta: 'this way next ♥',
   },
@@ -54,48 +53,41 @@ export const BIRTHDAY_CONFIG = {
       'Even across all the miles between Japan and India, you deserve all the happiness, laughter, and beautiful moments in the world. Happy Birthday!',
     ],
     bottlePrompt: 'Pull the ribbon for a little secret',
-    bottleSecret: 'I believe in you even when you don’t ♥',
+    bottleSecret: 'I believe in you even when you don\u2019t \u2665',
     cta: "this one's for you ♥",
   },
 
-  /**
-   * Add your real photos in `site/photos/` (e.g. './photos/memory-1.jpg')
-   * and set `image: './photos/memory-1.jpg'` on each item below.
-   */
   memories: [
     {
       title: 'My Favourite Person',
       caption: 'You make my days brighter just by being you',
       date: 'Memory #1',
-      image: '../Naina/memory_1.jpeg',
+      image: './photos/memory_1.jpeg',
       theme: 'sunshine',
     },
     {
       title: 'Our Cuppa Chai Moments',
       caption: 'Talking with you for hours is my favourite habit',
       date: 'Memory #2',
-      image: '../Naina/memory_1.jpeg',
+      image: './photos/memory_2.jpeg',
       theme: 'chai',
     },
     {
-      title: 'Japan ✈ India',
+      title: 'Miles Apart, Hearts Together',
       caption: 'Miles apart, yet you are always right here in my heart',
       date: 'Memory #3',
-      image: '../Naina/memory_1.jpeg',
+      image: './photos/memory_3.jpeg',
       theme: 'flight',
     },
     {
       title: 'You Complete Me',
       caption: 'So lucky to have you in my life, today and always',
       date: 'Memory #4',
-      image: '../Naina/memory_1.jpeg',
+      image: './photos/memory_4.jpeg',
       theme: 'puzzle',
     },
   ],
 
-  /**
-   * Inspired by the handmade doodle cards & mini-booklet in your reference videos.
-   */
   loveCards: [
     {
       id: 'sunshine',
@@ -104,16 +96,16 @@ export const BIRTHDAY_CONFIG = {
       title: 'You are my Sunshine',
       note: 'You make my days brighter and my bad days softer.',
       doodle: 'sunshine',
-    image: '../Naina/love_1.jpeg',
+      image: './photos/love_1.jpeg',
     },
     {
       id: 'constant',
       label: 'My constant',
       frontHint: 'Tap to flip',
-      title: 'π You are my CONSTANT',
+      title: '\u03c0 You are my CONSTANT',
       note: 'No matter the timezone or distance, you are always my constant.',
       doodle: 'pi',
-    image: '../Naina/love_2.jpeg',
+      image: './photos/love_2.jpeg',
     },
     {
       id: 'chai',
@@ -122,6 +114,7 @@ export const BIRTHDAY_CONFIG = {
       title: 'You are my Cuppa ~ Chai',
       note: 'Warm, comforting, and my favourite part of every single day.',
       doodle: 'chai',
+      image: './photos/love_3.jpeg',
     },
     {
       id: 'tissue',
@@ -130,6 +123,7 @@ export const BIRTHDAY_CONFIG = {
       title: 'I am your tissue paper',
       note: 'I will always be here for you on rainy days and messy days.',
       doodle: 'tissue',
+      image: './photos/love_4.jpeg',
     },
     {
       id: 'sprout',
@@ -138,6 +132,7 @@ export const BIRTHDAY_CONFIG = {
       title: 'I believe in you!',
       note: 'Drink water. Stop overthinking. You got this. Smile today!',
       doodle: 'sprout',
+      image: './photos/love_5.jpeg',
     },
     {
       id: 'puzzle',
@@ -146,6 +141,7 @@ export const BIRTHDAY_CONFIG = {
       title: 'You complete me ♥',
       note: 'Amazing, special, strong, kind, precious, and completely worth it.',
       doodle: 'puzzle',
+      image: './photos/love_6.jpeg',
     },
   ],
 
@@ -180,7 +176,7 @@ export const BIRTHDAY_CONFIG = {
     greeting: 'Dear Naina ♥',
     body: [
       "I don't know if words or websites can ever truly show how much you mean to me, but I wanted you to have this little corner on the internet made just for you.",
-      'Even though I am in Japan and you are in India right now, my heart celebrates you every single second.',
+      'Even though we are miles apart right now, my heart celebrates you every single second.',
       'Happy Birthday, my favourite person. Always yours.',
     ],
     cta: 'see the finale ✨',
@@ -189,7 +185,8 @@ export const BIRTHDAY_CONFIG = {
   finale: {
     title: 'HAPPY BIRTHDAY, NAINA',
     subtitle: 'May this year be gentle, bright, and full of joy.',
-    badge: 'Japan ✈ India • Made with ♥',
+    finaleImage: './photos/finale.jpeg',
+    badge: 'Made with ♥',
     replayCta: 'Replay from the start ↺',
   },
 };
