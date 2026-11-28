@@ -1,4 +1,4 @@
-import { BIRTHDAY_CONFIG as CFG } from './config.js?v=12';
+import { BIRTHDAY_CONFIG as CFG } from './config.js?v=13';
 import { getDoodleSvg } from './assets/doodles.js';
 
 const stageEl = document.getElementById('stage');
@@ -45,6 +45,7 @@ const state = {
 
 const params = new URLSearchParams(window.location.search);
 const previewUnlock = params.get('preview') === 'unlock';
+const countdownTarget = new Date(`${CFG.unlockDateIST}T${CFG.unlockTimeIST}+05:30`);
 
 /* --------------------------------------------------------------------------
  * Temporal / Timezone Helpers (Asia/Kolkata & Asia/Tokyo)
@@ -103,7 +104,7 @@ function getISTCountdownStatus() {
   }
 
   // Fallback if Temporal polyfill CDN is blocked/offline
-  const targetMs = Date.parse(`${CFG.unlockDateIST}T${CFG.unlockTimeIST}+05:30`);
+  const targetMs = countdownTarget.getTime();
   const diffMs = targetMs - Date.now();
   const isUnlocked = Number.isNaN(targetMs) || diffMs <= 0;
   const totalSec = Math.max(0, Math.ceil(diffMs / 1000));
@@ -443,16 +444,12 @@ function renderGateScreen() {
 
 function renderCountdownScreen() {
   const card = el('section', 'card');
-  const badge = el('span', 'distance-badge', `${CFG.fromLocation} ✈ ${CFG.herLocation} • Locked until 12:00 AM IST`);
+  const badge = el('span', 'distance-badge', `${CFG.fromLocation} ✈ ${CFG.herLocation}`);
   const doodle = el('div', 'doodle-wrap');
   doodle.innerHTML = getDoodleSvg('flight');
 
   const h1 = el('h1', 'card-title', `Almost your birthday, ${CFG.herName}`);
-  const sub = el(
-    'p',
-    'card-subtitle',
-    'Counting every second from Japan to India until midnight in IST strikes.'
-  );
+  const sub = el('p', 'card-subtitle', 'Time until your surprise opens ♥');
 
   const grid = el('div', 'countdown-grid');
   const makeBox = (label) => {
@@ -469,16 +466,25 @@ function renderCountdownScreen() {
   const sBox = makeBox('Secs');
   grid.append(dBox.box, hBox.box, mBox.box, sBox.box);
 
+  const formatDeadline = (timeZone) => new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(countdownTarget);
+
   const clocks = el('div', 'tz-clocks');
   const istPill = el('div', 'tz-pill');
   const istLabel = el('span', '', '🇮🇳 India (IST)');
   const istVal = el('strong', '', '--:--');
-  istPill.append(istLabel, istVal);
+  istPill.append(istLabel, istVal, el('span', '', `Opens ${formatDeadline('Asia/Kolkata')}`));
 
   const jstPill = el('div', 'tz-pill');
   const jstLabel = el('span', '', '🇯🇵 Japan (JST)');
   const jstVal = el('strong', '', '--:--');
-  jstPill.append(jstLabel, jstVal);
+  jstPill.append(jstLabel, jstVal, el('span', '', `Opens ${formatDeadline('Asia/Tokyo')}`));
 
   clocks.append(istPill, jstPill);
 

@@ -27,8 +27,8 @@ export const BIRTHDAY_CONFIG = {
    * To open immediately without waiting for midnight, set `enableCountdownLock: false`
    * (or append `?preview=unlock` to the URL when testing).
    */
-  enableCountdownLock: false,
-  unlockDateIST: '2026-11-28',
+  enableCountdownLock: true,
+  unlockDateIST: '2026-11-29',
   unlockTimeIST: '00:00:00',
 
   cover: {
