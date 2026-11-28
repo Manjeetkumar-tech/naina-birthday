@@ -1,4 +1,4 @@
-import { BIRTHDAY_CONFIG as CFG } from './config.js';
+import { BIRTHDAY_CONFIG as CFG } from './config.js?v=12';
 import { getDoodleSvg } from './assets/doodles.js';
 
 const stageEl = document.getElementById('stage');
@@ -15,6 +15,7 @@ const JOURNEY_STEPS = [
   'letter',
   'memories',
   'loveCards',
+  'questions',
   'candles',
   'wish',
   'hearts',
@@ -29,6 +30,9 @@ const state = {
   bottlePulled: false,
   memoryIndex: 0,
   flippedCards: new Set(),
+  questionIndex: 0,
+  noCount: 0,
+  questionAccepted: false,
   candlesOut: [false, false, false],
   wishPhase: 'ready', // ready | forming | sent
   poppedHearts: new Set(),
@@ -70,8 +74,12 @@ function getISTCountdownStatus() {
       .toPlainDateTime(CFG.unlockTimeIST)
       .toZonedDateTime('Asia/Kolkata');
 
-    const diff = nowIST.until(unlockIST, { largestUnit: 'day', smallestUnit: 'second' });
-    const isUnlocked = diff.sign <= 0;
+    const diff = nowIST.until(unlockIST, {
+      largestUnit: 'day',
+      smallestUnit: 'second',
+      roundingMode: 'ceil',
+    });
+    const isUnlocked = nowIST.epochMilliseconds >= unlockIST.epochMilliseconds;
 
     return {
       isUnlocked,
@@ -98,7 +106,7 @@ function getISTCountdownStatus() {
   const targetMs = Date.parse(`${CFG.unlockDateIST}T${CFG.unlockTimeIST}+05:30`);
   const diffMs = targetMs - Date.now();
   const isUnlocked = Number.isNaN(targetMs) || diffMs <= 0;
-  const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+  const totalSec = Math.max(0, Math.ceil(diffMs / 1000));
 
   const formatZone = (tz) =>
     new Intl.DateTimeFormat('en-IN', {
@@ -315,6 +323,14 @@ function el(tag, className, text) {
   return node;
 }
 
+function createPhoto(src, alt, className) {
+  const img = el('img', className);
+  img.src = src;
+  img.alt = alt;
+  img.draggable = false;
+  return img;
+}
+
 function renderGateScreen() {
   const card = el('section', 'card');
   const doodle = el('div', 'doodle-wrap');
@@ -390,7 +406,7 @@ function renderGateScreen() {
 
     if (!/^\d{8}$/.test(raw)) {
       input.setAttribute('aria-invalid', 'true');
-      errorEl.textContent = 'Please enter 8 digits (example: 14022024).';
+      errorEl.textContent = 'Please enter 8 digits in DDMMYYYY format.';
       card.classList.remove('shake');
       void card.offsetWidth;
       card.classList.add('shake');
@@ -422,9 +438,6 @@ function renderGateScreen() {
   form.append(field, submitBtn);
 
   card.append(doodle, h1, sub, form);
-  if (CFG.demoNotice) {
-    card.append(el('span', 'demo-pill', CFG.demoNotice));
-  }
   stageEl.replaceChildren(card);
 }
 
@@ -484,11 +497,10 @@ function renderCountdownScreen() {
     jstVal.textContent = status.jstTime;
   };
 
-  updateTick();
-  state.countdownTimer = window.setInterval(updateTick, 1000);
-
   card.append(badge, doodle, h1, sub, grid, clocks);
   stageEl.replaceChildren(card);
+  state.countdownTimer = window.setInterval(updateTick, 1000);
+  updateTick();
 }
 
 function renderEnvelopeScreen() {
@@ -549,10 +561,11 @@ function renderPolaroid(item) {
   frame.style.margin = '0';
   const photo = el('div', 'polaroid-photo');
   if (item.image) {
-    const img = document.createElement('img');
-    img.src = item.image;
-    img.alt = item.caption || item.title || 'Birthday memory photo';
-    photo.appendChild(img);
+    photo.classList.add('has-photo');
+    photo.append(createPhoto(item.image, item.title || item.caption));
+    if (item.sticker) {
+      photo.append(el('span', 'polaroid-sticker', item.sticker));
+    }
   } else {
     photo.innerHTML = getDoodleSvg(item.theme || 'bunny');
   }
@@ -680,13 +693,17 @@ function renderLoveCardsScreen() {
     btn.type = 'button';
     btn.setAttribute('aria-pressed', String(flipped));
 
-    const iconWrap = el('div', 'love-card-doodle');
-    iconWrap.innerHTML = getDoodleSvg(item.doodle);
+    const visual = el('span', flipped && item.image ? 'love-card-photo' : 'love-card-doodle');
+    if (flipped && item.image) {
+      visual.append(createPhoto(item.image, `Photo for ${item.label}`));
+    } else {
+      visual.innerHTML = getDoodleSvg(item.doodle);
+    }
 
     if (flipped) {
-      btn.append(iconWrap, el('strong', 'love-card-title', item.title), el('span', 'love-card-note', item.note));
+      btn.append(visual, el('strong', 'love-card-title', item.title), el('span', 'love-card-note', item.note));
     } else {
-      btn.append(iconWrap, el('strong', 'love-card-title', item.label), el('span', 'love-card-note', item.frontHint));
+      btn.append(visual, el('strong', 'love-card-title', item.label), el('span', 'love-card-note', item.frontHint));
     }
 
     btn.addEventListener('click', () => {
@@ -709,11 +726,72 @@ function renderLoveCardsScreen() {
     renderLoveCardsScreen();
   });
 
-  const nextBtn = el('button', 'btn-primary', 'next up ♥');
+  const nextBtn = el('button', 'btn-primary', 'a few questions for you ♥');
   nextBtn.type = 'button';
-  nextBtn.addEventListener('click', () => navigateTo('candles', 'forward'));
+  nextBtn.addEventListener('click', () => navigateTo('questions', 'forward'));
 
   card.append(h1, sub, grid, revealAllBtn, nextBtn);
+  stageEl.replaceChildren(card);
+}
+
+function renderQuestionsScreen() {
+  const { questions } = CFG;
+  const question = questions[state.questionIndex];
+  const isLast = state.questionIndex === questions.length - 1;
+  const card = el('section', 'card');
+  const count = el('p', 'card-subtitle', `Question ${state.questionIndex + 1} of ${questions.length}`);
+  const icon = el('span', 'question-icon', question.icon);
+  icon.setAttribute('aria-hidden', 'true');
+  const heading = el('h1', 'card-title', question.prompt);
+  const reply = el('p', 'question-reply');
+  reply.setAttribute('role', 'status');
+
+  const choices = el('div', 'question-choices');
+  const yesBtn = el('button', 'btn-primary', 'Yes ♥');
+  const noBtn = el('button', 'btn-secondary', 'No');
+  const nextBtn = el('button', 'btn-primary', isLast ? 'Time for cake 🎂' : 'Next question →');
+  yesBtn.type = noBtn.type = nextBtn.type = 'button';
+
+  const updateAnswer = () => {
+    const { questionAccepted, noCount } = state;
+    if (questionAccepted) {
+      reply.textContent = question.yesReply;
+    } else if (noCount > 0) {
+      const replyIndex = noCount - 1;
+      const extraIndex = replyIndex - question.noReplies.length;
+      reply.textContent = question.noReplies[replyIndex] ??
+        question.extraNoReplies[extraIndex % question.extraNoReplies.length].replace('{count}', String(noCount));
+    }
+    choices.hidden = questionAccepted;
+    nextBtn.hidden = !questionAccepted;
+  };
+
+  noBtn.addEventListener('click', () => {
+    state.noCount += 1;
+    playTone(349.23, 0.18, 0.04);
+    updateAnswer();
+  });
+  yesBtn.addEventListener('click', () => {
+    state.questionAccepted = true;
+    playTone(659.25, 0.2, 0.045);
+    updateAnswer();
+    nextBtn.focus();
+  });
+  nextBtn.addEventListener('click', () => {
+    nextBtn.disabled = true;
+    if (isLast) {
+      navigateTo('candles', 'forward');
+      return;
+    }
+    state.questionIndex += 1;
+    state.noCount = 0;
+    state.questionAccepted = false;
+    navigateTo('questions', 'forward');
+  });
+
+  updateAnswer();
+  choices.append(yesBtn, noBtn);
+  card.append(count, icon, heading, choices, reply, nextBtn);
   stageEl.replaceChildren(card);
 }
 
@@ -925,6 +1003,9 @@ function renderFinaleScreen() {
     state.bottlePulled = false;
     state.memoryIndex = 0;
     state.flippedCards.clear();
+    state.questionIndex = 0;
+    state.noCount = 0;
+    state.questionAccepted = false;
     state.candlesOut = [false, false, false];
     state.wishPhase = 'ready';
     state.poppedHearts.clear();
@@ -932,7 +1013,11 @@ function renderFinaleScreen() {
     navigateTo('envelope', 'backward');
   });
 
-  card.append(badge, h1, sub, burstBtn, replayBtn);
+  card.append(badge, h1, sub);
+  if (CFG.finale.finaleImage) {
+    card.append(createPhoto(CFG.finale.finaleImage, CFG.finale.finaleImageAlt, 'finale-photo'));
+  }
+  card.append(burstBtn, replayBtn);
   stageEl.replaceChildren(card);
 }
 
@@ -963,6 +1048,9 @@ function render() {
       break;
     case 'loveCards':
       renderLoveCardsScreen();
+      break;
+    case 'questions':
+      renderQuestionsScreen();
       break;
     case 'candles':
       renderCandlesScreen();

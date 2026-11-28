@@ -12,19 +12,14 @@
 
 export const BIRTHDAY_CONFIG = {
   herName: 'Naina',
-  fromName: 'Yours, always ♥',
+  fromName: 'Love you ♥',
   fromLocation: 'Japan',
   herLocation: 'India',
 
-  /**
-   * Privacy gate passcode in DDMMYYYY format (8 digits).
-   * DEMO VALUE: '14022024' — replace with your actual first-met date!
-   */
-  firstMetDDMMYYYY: '14022024',
+  /** Birthday gate passcode in DDMMYYYY format (8 digits). */
+  firstMetDDMMYYYY: '03032023',
   passcodePrompt: 'When did we first meet?',
   passcodeHint: 'Enter the date in DDMMYYYY format (8 digits)',
-  /** Demo hint shown only if demo passcode is still active; set to '' once updated. */
-  demoNotice: 'Demo passcode: 14022024 (update in site/config.js)',
 
   /**
    * Countdown lock in India Standard Time (Asia/Kolkata, 12:00 AM IST).
@@ -46,14 +41,14 @@ export const BIRTHDAY_CONFIG = {
   },
 
   letter: {
-    greeting: 'My Naina,',
+    greeting: 'Hey Naina ♥',
     paragraphs: [
-      'I think you deserve something nice today for being an amazing person.',
-      'Hope today reminds you of just how special you are — my safe place, my sunshine, and my favourite human.',
-      'Even across all the miles between Japan and India, you deserve all the happiness, laughter, and beautiful moments in the world. Happy Birthday!',
+      'Happy birthday! I wish I could be there with you today, so I made you this little surprise from Japan.',
+      'I hope you eat something really good, laugh a lot, and get a little spoiled.',
+      'Okay, keep going. I’ve got more for you. ♥',
     ],
     bottlePrompt: 'Pull the ribbon for a little secret',
-    bottleSecret: 'I believe in you even when you don\u2019t \u2665',
+    bottleSecret: 'In case you need to hear it today, I’m proud of you. ♥',
     cta: "this one's for you ♥",
   },
 
@@ -83,8 +78,15 @@ export const BIRTHDAY_CONFIG = {
       title: 'You Complete Me',
       caption: 'So lucky to have you in my life, today and always',
       date: 'Memory #4',
-      image: './photos/memory_4.jpeg',
+      image: './photos/extra.jpeg',
       theme: 'puzzle',
+    },
+    {
+      title: 'One More Memory',
+      caption: 'One more little moment ♥',
+      date: 'Memory #5',
+      image: './photos/memory_4.jpeg',
+      sticker: 'I <3 U',
     },
   ],
 
@@ -145,6 +147,63 @@ export const BIRTHDAY_CONFIG = {
     },
   ],
 
+  questions: [
+    {
+      prompt: 'Does food taste better when we eat together?',
+      icon: '🍜',
+      noReplies: [
+        'Ohh, okay. The fries would like a second opinion. Try Yes. 🍟',
+        'What if I promise you the last bite? I’m making a serious offer here.',
+        'I asked the menu. It ships us.',
+        'Fine, you pick the food and I’ll bring my very best dinner-date face. 🥺',
+        'Even instant noodles feel like a date with you. The bowl agrees with me.',
+        'I’ll let you steal my fries and call it sharing. That’s love.',
+      ],
+      extraNoReplies: [
+        'No number {count} has been sent to the kitchen. The chef still recommends dinner with you.',
+        'Attempt {count}. I’ve added another fry to your side of the plate as a peace offering. 🍟',
+        'Round {count} of dinner negotiations. My final offer is you, me, and whatever you’re craving.',
+      ],
+      yesReply: 'It’s a date. You pick the food, and the last bite is yours. ♥',
+    },
+    {
+      prompt: 'Can I steal a birthday hug when I see you?',
+      icon: '🐰',
+      noReplies: [
+        'Okay, okay. I’ll settle for one extremely long hug. Tap Yes to book it.',
+        'Japan to India is a long way to travel for a handshake, Naina.',
+        'What if I label it “very important birthday business”?',
+        'My arms have been rehearsing for this. I told them to play it cool.',
+        'One hug from you and I’ll probably forget what I was going to say anyway.',
+        'The bunny has volunteered for a practice hug. It still thinks yours would be better. 🐰',
+      ],
+      extraNoReplies: [
+        'No number {count}. My arms have gone back to rehearsal. They’re taking this very seriously.',
+        'Attempt {count}. I’ve added another little heart to your imaginary hug voucher. ♥',
+        'Round {count}. The bunny is quietly rooting for me from the sidelines.',
+      ],
+      yesReply: 'One very long hug reserved for the next time I see you. ♥',
+    },
+    {
+      prompt: 'Will you save me a bite of birthday cake?',
+      icon: '🎂',
+      noReplies: [
+        'Ohh, okay. I’ll just smell the cake from Japan. One tiny bite? 🥺',
+        'I have remeasured. The bite is now the size of a crumb. Please tap Yes.',
+        'Can I at least be in the cake’s family photo?',
+        'I promise to tell the cake it was lucky to be chosen by you.',
+        'Fine, I’ll bring my own spoon and stand here looking adorable. Any luck?',
+        'Save me the crumb that looks most like a heart. I’ll know you thought of me. ♥',
+      ],
+      extraNoReplies: [
+        'No number {count}. My spoon is still dressed up for the occasion. 🥄',
+        'Attempt {count}. I’ve downgraded my request to one very photogenic crumb.',
+        'Round {count}. I’ve baked you a tiny imaginary cake to sweeten the deal. 🎂',
+      ],
+      yesReply: 'Deal. You get the biggest slice. I’ll take my crumb. 🎂',
+    },
+  ],
+
   cake: {
     heading: 'Blow out the candles',
     subtext: 'Tap each candle flame to make it disappear',
@@ -172,12 +231,12 @@ export const BIRTHDAY_CONFIG = {
 
   finalLetter: {
     heading: 'One last thing…',
-    envelopeText: 'Tap to unseal your final letter',
-    greeting: 'Dear Naina ♥',
+    envelopeText: 'Tap to open',
+    greeting: 'Hey, birthday girl ♥',
     body: [
-      "I don't know if words or websites can ever truly show how much you mean to me, but I wanted you to have this little corner on the internet made just for you.",
-      'Even though we are miles apart right now, my heart celebrates you every single second.',
-      'Happy Birthday, my favourite person. Always yours.',
+      'You made it! I hope this made you smile.',
+      'I miss you. I wish I could hold your hand right now. Next time I see you, dinner’s on me. You pick the food.',
+      'Happy birthday, Naina. I love you. ♥',
     ],
     cta: 'see the finale ✨',
   },
@@ -185,7 +244,8 @@ export const BIRTHDAY_CONFIG = {
   finale: {
     title: 'HAPPY BIRTHDAY, NAINA',
     subtitle: 'May this year be gentle, bright, and full of joy.',
-    finaleImage: './photos/finale.jpeg',
+    finaleImage: './photos/finale-hands.png',
+    finaleImageAlt: 'Two hands clasped together',
     badge: 'Made with ♥',
     replayCta: 'Replay from the start ↺',
   },
